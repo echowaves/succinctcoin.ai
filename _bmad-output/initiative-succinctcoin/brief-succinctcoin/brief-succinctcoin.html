@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-field="title">SuccinctCoin: a chain whose block production is equal among its members</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #ecefec; --paper: #ffffff; --ink: #1c2321; --muted: #5f6b67; --rule: #d8dfdc;
+  --accent: #2c6e5a; --lead: #f3f7f5; --ask: #fff6e0; --ask-rule: #d9a521;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { margin: 0; padding: 2rem 1rem 3rem; font: 16px/1.6 var(--sans); color: var(--ink); }
+main { max-width: 52rem; margin: 0 auto; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 0.25rem 1.5rem rgb(0 0 0 / 6%); padding: 2.25rem 2.5rem 2.5rem; }
+header { padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.kicker { margin: 0 0 0.3rem; font: 700 0.72rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font: 700 2.1rem/1.15 var(--serif); letter-spacing: -0.01em; }
+.meta { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.meta span + span::before { content: " · "; }
+.lead { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--lead); border-left: 4px solid var(--accent); font: 1.08rem/1.6 var(--serif); }
+.lead p { margin: 0 0 0.85rem; }
+.lead > div > :last-child > :last-child { margin-bottom: 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.75rem; margin-top: 1.75rem; }
+.grid section { min-width: 0; }
+.grid .wide { grid-column: 1 / -1; }
+section > h2 { margin: 0 0 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); font: 700 0.78rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+section p, section ul, section ol { margin: 0 0 0.75rem; }
+section ul, section ol { padding-left: 1.2rem; }
+section h3 { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; }
+.ask { margin-top: 1.75rem; padding: 1.1rem 1.4rem; background: var(--ask); border: 1px solid var(--ask-rule); border-radius: 0.35rem; }
+.ask > h2 { border: 0; padding: 0; color: #86630c; }
+.vision { margin-top: 1.75rem; font: italic 1.02rem/1.6 var(--serif); color: var(--muted); }
+.vision > h2 { font-style: normal; }
+.rest { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 0.95rem; }
+.rest h2 { margin: 0 0 0.5rem; font: 700 0.78rem/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.88rem; }
+th, td { padding: 0.35rem 0.5rem; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+pre { white-space: pre-wrap; font: 0.9rem/1.5 var(--sans); margin: 0; }
+a { color: var(--accent); }
+@media (max-width: 40rem) {
+  body { padding: 1rem 0.75rem 2rem; }
+  main { padding: 1.5rem 1.25rem; }
+  h1 { font-size: 1.65rem; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  html { background: none; }
+  body { padding: 0; }
+  main { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .grid section { break-inside: avoid; }
+}
+</style>
+<style>
+pre.fallback { white-space: pre-wrap; word-wrap: break-word; }
+
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Product brief</p>
+    <h1 data-field="title">SuccinctCoin: a chain whose block production is equal among its members</h1>
+    <p class="meta"><span data-field="updated">2026-12-03</span><span data-field="status">draft</span></p>
+  </header>
+  <section class="lead" data-section="Executive summary"><div data-body><div data-md="0"><pre class="fallback">SuccinctCoin allocates block production so that nobody earns more reward by buying better hardware, staking more capital, or running more machines. Entering production costs nothing and cannot be multiplied at will; receiving funds requires nothing of the recipient — no account, sponsor, or permission.
+
+Its first segment is **low-capital infrastructure-reward operators**: people already running an extension, idle box or cheap station for bandwidth, storage, compute or testnet rewards (Grass ≈425k Discord members, plus io.net, Helium, Bittensor, GEODNET, Akash, Mysterium). They contribute hardware they already own for a few dollars a month; wallet farms capture their rewards; the reward tokens have fallen 98–99.95% from highs. What none of those networks offer is a *right*: a share of block production rather than a stipend a company can cut. `[ASSUMPTION — highest-risk claim: that conserved lineage share resists the wallet-farm capture described later in this brief — and resists it better than delegated election does. Unproven in production.]`
+
+**Why now:** one loop keeps repeating — free rewards draw a cohort, fleets farm the cohort, the token collapses — and the loop is mid-cycle again this quarter (PI delisting 2026-12-24, SWEAT Wallet closing 2026-12-30, bandwidth pay capped in November, Grass claims expiring ~2027-01-20). `[EVIDENCE: trade press only; nobody in those communities has yet been shown leaving.]`</pre></div></div></section>
+  <div class="grid">
+    <section class="wide" data-section="Problem"><h2>Problem</h2><div data-body><div data-md="1"><pre class="fallback">The founder&#x27;s statement of it: entering existing solutions &quot;does not generate any financial reward, unless the user can invest funds into it,&quot; while existing solutions &quot;unfairly reward a few who have more resources available.&quot;
+
+**Capture is measured.** Bitcoin&#x27;s top three pools produced **63.0%** of blocks and the top five **79.5%** over the seven days to 2026-11-28 (mempool.space API). Proof-of-stake networks run a liveness Nakamoto coefficient of 4–18 and stake Gini of 0.40–0.83 across ten chains, with one liquid-staking protocol holding ≈32.7% of Ethereum&#x27;s validators (*IEEE TNSM* 2025 / arXiv:2312.13938). A home mining rig grosses **$0.09/year** against roughly 1,314 kWh of electricity consumed, and commodity mining needs power **under $0.14/kWh since June 2018** (*PLOS ONE* 2023): earning from home stopped depending on effort and started depending on cheap power or capital.
+
+An informed reader will raise one correction: per-validator Ethereum PoS income is *relatively equal* (Gini &lt; 0.2, *Scientific Data* 2025). The problem this brief addresses is therefore **entity- and pool-level capture plus entry thresholds that exclude ordinary machines** — not unequal income per node.
+
+**The low-capital reward category has the same shape.** Capital-free earning exists but pays cents to a few dollars a month (Honeygain **$17.61 net over 49 days**; EarnApp capped near **$10/month per US IP**; Grass&#x27;s network under ~$6/user/year gross; a Pi validator &quot;under two dollars&quot; for ~481 tasks), while anything approaching income again needs capital — a $400–795 GEODNET station, GPU hosting, or staking. The same capture repeats inside it: the median 2026 airdrop paid its top 1% **34%** of value and its top 10% **73%**; one group took **87%** of a drop through 11,204 wallets; sybils were ≈12% of 193,701 addresses (IEEE ICBC 2025). Tokens: Pi −98.3%, HMSTR −98.4%, SWEAT −99.95%.
+
+**Still assumed:** someone in this population treats capture and collapse as grounds to *switch* rather than bad-but-tolerable income; no first-hand account from a future user exists here. `[ASSUMPTION]` Open question 1 asks for one named person.</pre></div></div></section>
+    <section data-section="Solution"><h2>Solution</h2><div data-body><div data-md="2"><pre class="fallback">A chain where producing a block is a turn that circulates rather than an asset that accumulates. Full mechanism: `../forge-succinctcoin/forge-succinctcoin.md`.
+
+- **Being paid requires nothing.** Any address can receive funds; no membership, sponsor or approval. `[LOCKED]`
+- **Producing blocks is a rotating right, not a purchasable one.** Members take turns by a recency-weighted draw — the longer since you produced, the better your odds — with **accrual capped** and weight requiring an *active* member, so idle identities cannot bank maximum weight for a coordinated activation. The chosen producer stays **hidden until it reveals its block**; being unreachable triggers a redraw and costs a turn&#x27;s wait, never standing. `[LOCKED]`
+- **Running more machines buys nothing within a lineage.** All nodes that descend from one lineage root share a single budget, so extra hardware adds no reward. Cross-lineage aggregation is the known unclosed gap (see *What makes it different*). `[LOCKED]`
+- **You can join without money; independence is earned or vouched for.** A node joins inside an existing member&#x27;s grant; grants are non-transferable and inviting pays no issuance. Independence — your own budget — comes from endorsement by members risking a capped, slashable bond on your behaviour, or over years from broad honest trading with many unrelated lineages. Endorsements expire after 90 days with decay, can be revoked for cause by a two-thirds root vote after a challenge and appeal process, and cap at five concurrent per root; migrated descendants reset with a cooldown. `[LOCKED]`
+
+For the person described above: an ordinary computer, honestly run, has a real and non-purchasable chance to earn from the network.</pre></div></div></section>
+    <section data-section="What makes it different"><h2>What makes it different</h2><div data-body><div data-md="3"><pre class="fallback">| Alternative | Why someone stays | Why they might leave for this |
+|---|---|---|
+| The next points-and-airdrop grind | Free to join, pays immediately | Pays cents, gets farmed by fleets (87% of one drop), and collapses; here, share is a right, not a promotion |
+| Proof-of-work chain | Liquidity; mining profits if you buy hardware | Reward there is a hardware race |
+| Proof-of-stake chain | Yield scales with capital held | More capital buys no additional production share |
+| Consortium / permissioned chain | Known members, compliance comfort | Those gate *receipt*; here receipt is unconditional `[ASSUMPTION: their users care]` |
+
+**Fairness alone is not the differentiator** — capital-free options exist and millions have tried them. Nor is hardware-friendliness: the only quantitative audit of such claims ranks correctly-parameterised proof-of-stake at ≈−3e-7 on its egalitarianism metric, better than every hardware scheme measured (Bitcoin −0.0345, Ethereum −0.0069, Monero −0.0022, Litecoin −0.00027; Karakostas et al., arXiv:1907.02434, 2019-07-04 — preprint). The defensible claim is therefore **purchase-invariance: neither a hardware purchase nor a capital purchase increases your production share.** Whether the token holds value, this brief does not answer (open question 4).
+
+**The graveyard, because it is the first objection a serious reader raises.** Rotating-producer systems have been captured: DPoS&#x27;s top 5% of voters hold &gt;95% of stake (arXiv:2201.06187), and $7.47M of converted voting power seized Steem&#x27;s committee &quot;within one hour&quot; (ACM CCS 2023). Trust-graph federations centralise too — Stellar ran **31 active validators, 83.9% affiliated** (arXiv:1904.13302) — paying nothing to validate. The answer here is weight conserved per lineage rather than bought with votes, and payment for producing. **Neither has run in production**, and the endorsement layer is where the DPoS and Steem failures happened. Weak points the forge left open: root **ossification** (expiry and revocation mitigate it but do not remove it), **cross-lineage aggregation** (&quot;not fully closed&quot;), and **delegation-as-a-service** (&quot;unstoppable&quot; — a root running nodes for others inside its own budget).</pre></div></div></section>
+    <section data-section="Who it serves"><h2>Who it serves</h2><div data-body><div data-md="4"><pre class="fallback">**Low-capital infrastructure-reward operators.** People already running an extension, idle box or cheap station for bandwidth, storage, compute or testnet participation. Countable, not imagined: Grass ≈425k Discord members, io.net ≈382k, Helium ≈127k, Bittensor ≈50k, GEODNET ≈33k, Akash ≈25k, Mysterium ≈16k (Discord invite API, 2026-11-28). *Low-capital rather than capital-free:* io.net requires staking, GEODNET needs a $400–795 station, and Akash needs GPUs — the segment is defined by operating hardware they already own for reward, not by paying nothing.
+
+They know what they tolerate: a few dollars a month, $20 payout thresholds, expiring claim windows, gas costing more than the allocation, dilution by wallet farms, and tokens down 98–99.95%. The founder&#x27;s phrasing — &quot;fair distribution of reward, without having to worry about not having enough resources to enter the game&quot; — now reads as the **value this segment buys**, not the segment.
+
+**Unknown:** no retention or churn series exists in the category, so we can count arrivals and not survivors; &quot;73% sold within a day&quot; suggests arrivals leave fast, which is why arrival counts overstate loyalty. Secondary audience, not yet validated: hobbyist auditors wanting a chain they can read end to end, and recipients whom banks or custodial rails refuse.</pre></div></div></section>
+    <section data-section="Success criteria"><h2>Success criteria</h2><div data-body><div data-md="5"><pre class="fallback">Each criterion is measurable from chain data over a stated window, against the baselines in *Problem*.
+
+- **Production is not concentrated:** no lineage above **5%** of blocks, top three under **20%**, rolling 30 days. Baseline: Bitcoin top three at 63.0%.
+- **Extra machines buy nothing:** a ten-node lineage produces within **5%** of a control cohort matched on membership age and uptime, same window. Measure the result as Sybil uplift against the wallet-farm case (87% of one drop).
+- **Dormancy cannot be banked:** identities idle for the full maximum accrual window that activate within one 24-hour period hold less than **10%** of that week&#x27;s blocks in total — the coordinated-activation attack capped weight exists to price out.
+- **Ordinary connectivity is not penalised:** members classified residential by reachability behaviour (no successful inbound dial) hold block share within **±20% relative** of their membership share, rolling 90 days.
+- **Exclusion attacks fail:** with producers hidden until reveal, a 72-hour denial-of-service attack on member endpoints reduces a lineage&#x27;s 90-day block share only by what its downtime explains, and costs it no standing.
+- **The segment shows up:** **100 distinct lineages** — not nodes, checked so one operator cannot satisfy it — produce at least one testnet block without buying hardware.
+- **Stop-number:** top-three lineage concentration above **50%** over 90 days, or Sybil uplift above **2×**, means the mechanism failed and this stops being a currency attempt.</pre></div></div></section>
+    <section class="wide" data-section="Scope"><h2>Scope</h2><div data-body><div data-md="6"><pre class="fallback">v1 is a public testnet: one JavaScript reference client, the rotating-producer mechanism with capped recency weight and hidden producer, conserved lineage share, unconditional receipt, a published genesis member set, and continuous measurement of the criteria above. Everything that makes it a *currency* — issuance policy, fee market, exchanges, polished wallets, liquidity — waits.
+
+Deliberately unresolved and pushed to architecture:
+
+- Which verifiable-randomness construction replaces seed grinding.
+- Whether the node runtime is headless Node with Electron as wallet shell only.
+- Integer minor units versus a configured decimal library.
+- Bootstrap without a hardcoded peer list.
+- How readable the code is for an ordinary developer — a goal the chosen mechanism currently undermines.</pre></div></div></section>
+  </div>
+  
+  
+  <section class="rest" data-rest><div data-md="7"><pre class="fallback">## Open questions and assumptions
+
+Gates the build: 1 and 3. Blocks calling this a currency: 4. Blocks the design: 8.
+
+1. **A named person.** Segment accepted; still wanted: one individual in it, where you found them, what staying costs them.
+2. **Why now** — accepted as premise: the recurring free-rewards→farms→collapse loop, currently mid-cycle (dates listed under *Why now* in §Executive summary). Trade press only; first-hand departure evidence would upgrade it.
+3. **Why would anyone switch?** No evidence yet that anyone will pay gas to be somewhere with fairer block production. `[ASSUMPTION: fairness of allocation is a purchase reason, not a designer&#x27;s preference.]`
+4. **What does producing a block earn?** Still unanswered, but now informed: four retrieved digests are synthesized in `../research-block-emission-design/research-block-emission-design.md`. What the evidence supports: a positive subsidy is unavoidable (Bitcoin&#x27;s fee share of miner revenue is 0.63% and falling — no chain has shown fees absorbing a decaying subsidy); **allocation shape matters more than rate** (Cosmos cut inflation 20%→10% and bonding fell instead — Gini ≈0.79, read on-chain 2026-11-30 and not re-verified by the capture probe on 2026-12-03, so treat it as a source-cited figure awaiting re-confirmation); burning goes inert exactly when blockspace gets cheap (Ethereum burned ~13–17 ETH/day against a ~1,700 ETH/day issuance baseline, 2026-11-29); and no chain has ever shown an emission schedule buying decentralization. The decision object is therefore not a curve but the **issuance per lineage** — one number that sets both honest-operator viability and Sybil payoff, which every deployed system shows in tension (NEAR&#x27;s own census: 269 of 424 validators do not cover operating costs from commission alone). Candidate shape: a two-part tariff with a capped universal share, decaying toward a floor rather than zero, held in integer minor units. No emission policy, fee market or demand source has been chosen here, so this brief still cannot explain why its token avoids the 98–99.95% collapse documented in *Problem*.
+5. **Is the refusal of proof-of-personhood permanent?** It is the only known way to make *individuals*, rather than institutions, the roots of independence. *(forge open item)*
+6. **Ask** (money or time, from whom) — `[DEFAULT: skipped by the analyst]`; no funder is named anywhere, so an ask would be invented. Reversible.
+7. **Vision** (two–three years) — `[DEFAULT: skipped by the analyst]`; unsupported until a testnet measures the criteria above. Reversible.
+8. **Carried into architecture:** both recorded failures were capture by endorsement and voting power — see *The graveyard* in §What makes it different, the exact layer on which this design anchors independence. Architecture must show conserved lineage share resists that capture, or the anchor changes. **Probed 2026-12-03**: `../research-lineage-capture-resistance/synthesis.md` — capture resistance is NOT a proven property today. Conserved budget is sound but governs only the subtree, not the root count (the capture surface); the only capital gate (the endorsement bond) is unpriced; graduation mints a full fresh root (amplification N) and must be removed or conserved; revocation must be share-neutral; cluster definition is undefined; concentration must be measured over roots as well as blocks. Five decisions listed in the synthesis gate Sofia&#x27;s requirements.
+9. **Bundled acceptance.** Thresholds, stop-number and v1 scope were accepted in one word rather than line by line; they stand, but the 5% lineage cap, ±20% residential band, 100-lineage target, and 50%/90-day stop-number are the four items most likely to be reopened.
+10. **Membership deposit — yes or no.** With presence withdrawn, credit is the only surviving anchor, and a review (`../research-hardware-neutral-anchors/research-hardware-neutral-anchors.md`) proposes pricing a **uniform, refundable, slashable deposit per identity** that buys standing rather than share — capital gates entry, never earnings. It closes part of the ossification risk but contradicts the locked &quot;joining costs no money,&quot; so it cannot be adopted quietly. *(blocks Solution wording; blocks requirements)*
+11. **Does reputation ever touch income, or only penalties?** Five mechanism additions proposed 2026-12-03 turn on this fork; review in `../research-fair-share-additions/research-fair-share-additions.md`. Penalties only preserves &quot;every node equal&quot;; income-scaled reputation makes tenure earn, which is the inequality *Problem* objects to — and it monetizes the endorsement layer named in item 8. Must be settled before requirements are written, since both branches cannot be specified in one document. Related: four of the five proposals said *mining*, which contradicts the locked draw; renaming to production/producer/turn is proposed corpus-wide.</pre></div></section>
+</main>
+<script type="application/json" id="view-data">{"layout": "view", "slots": ["SuccinctCoin allocates block production so that nobody earns more reward by buying better hardware, staking more capital, or running more machines. Entering production costs nothing and cannot be multiplied at will; receiving funds requires nothing of the recipient — no account, sponsor, or permission.\n\nIts first segment is **low-capital infrastructure-reward operators**: people already running an extension, idle box or cheap station for bandwidth, storage, compute or testnet rewards (Grass ≈425k Discord members, plus io.net, Helium, Bittensor, GEODNET, Akash, Mysterium). They contribute hardware they already own for a few dollars a month; wallet farms capture their rewards; the reward tokens have fallen 98–99.95% from highs. What none of those networks offer is a *right*: a share of block production rather than a stipend a company can cut. `[ASSUMPTION — highest-risk claim: that conserved lineage share resists the wallet-farm capture described later in this brief — and resists it better than delegated election does. Unproven in production.]`\n\n**Why now:** one loop keeps repeating — free rewards draw a cohort, fleets farm the cohort, the token collapses — and the loop is mid-cycle again this quarter (PI delisting 2026-12-24, SWEAT Wallet closing 2026-12-30, bandwidth pay capped in November, Grass claims expiring ~2027-01-20). `[EVIDENCE: trade press only; nobody in those communities has yet been shown leaving.]`", "The founder's statement of it: entering existing solutions \"does not generate any financial reward, unless the user can invest funds into it,\" while existing solutions \"unfairly reward a few who have more resources available.\"\n\n**Capture is measured.** Bitcoin's top three pools produced **63.0%** of blocks and the top five **79.5%** over the seven days to 2026-11-28 (mempool.space API). Proof-of-stake networks run a liveness Nakamoto coefficient of 4–18 and stake Gini of 0.40–0.83 across ten chains, with one liquid-staking protocol holding ≈32.7% of Ethereum's validators (*IEEE TNSM* 2025 / arXiv:2312.13938). A home mining rig grosses **$0.09/year** against roughly 1,314 kWh of electricity consumed, and commodity mining needs power **under $0.14/kWh since June 2018** (*PLOS ONE* 2023): earning from home stopped depending on effort and started depending on cheap power or capital.\n\nAn informed reader will raise one correction: per-validator Ethereum PoS income is *relatively equal* (Gini \u003c 0.2, *Scientific Data* 2025). The problem this brief addresses is therefore **entity- and pool-level capture plus entry thresholds that exclude ordinary machines** — not unequal income per node.\n\n**The low-capital reward category has the same shape.** Capital-free earning exists but pays cents to a few dollars a month (Honeygain **$17.61 net over 49 days**; EarnApp capped near **$10/month per US IP**; Grass's network under ~$6/user/year gross; a Pi validator \"under two dollars\" for ~481 tasks), while anything approaching income again needs capital — a $400–795 GEODNET station, GPU hosting, or staking. The same capture repeats inside it: the median 2026 airdrop paid its top 1% **34%** of value and its top 10% **73%**; one group took **87%** of a drop through 11,204 wallets; sybils were ≈12% of 193,701 addresses (IEEE ICBC 2025). Tokens: Pi −98.3%, HMSTR −98.4%, SWEAT −99.95%.\n\n**Still assumed:** someone in this population treats capture and collapse as grounds to *switch* rather than bad-but-tolerable income; no first-hand account from a future user exists here. `[ASSUMPTION]` Open question 1 asks for one named person.", "A chain where producing a block is a turn that circulates rather than an asset that accumulates. Full mechanism: `../forge-succinctcoin/forge-succinctcoin.md`.\n\n- **Being paid requires nothing.** Any address can receive funds; no membership, sponsor or approval. `[LOCKED]`\n- **Producing blocks is a rotating right, not a purchasable one.** Members take turns by a recency-weighted draw — the longer since you produced, the better your odds — with **accrual capped** and weight requiring an *active* member, so idle identities cannot bank maximum weight for a coordinated activation. The chosen producer stays **hidden until it reveals its block**; being unreachable triggers a redraw and costs a turn's wait, never standing. `[LOCKED]`\n- **Running more machines buys nothing within a lineage.** All nodes that descend from one lineage root share a single budget, so extra hardware adds no reward. Cross-lineage aggregation is the known unclosed gap (see *What makes it different*). `[LOCKED]`\n- **You can join without money; independence is earned or vouched for.** A node joins inside an existing member's grant; grants are non-transferable and inviting pays no issuance. Independence — your own budget — comes from endorsement by members risking a capped, slashable bond on your behaviour, or over years from broad honest trading with many unrelated lineages. Endorsements expire after 90 days with decay, can be revoked for cause by a two-thirds root vote after a challenge and appeal process, and cap at five concurrent per root; migrated descendants reset with a cooldown. `[LOCKED]`\n\nFor the person described above: an ordinary computer, honestly run, has a real and non-purchasable chance to earn from the network.", "| Alternative | Why someone stays | Why they might leave for this |\n|---|---|---|\n| The next points-and-airdrop grind | Free to join, pays immediately | Pays cents, gets farmed by fleets (87% of one drop), and collapses; here, share is a right, not a promotion |\n| Proof-of-work chain | Liquidity; mining profits if you buy hardware | Reward there is a hardware race |\n| Proof-of-stake chain | Yield scales with capital held | More capital buys no additional production share |\n| Consortium / permissioned chain | Known members, compliance comfort | Those gate *receipt*; here receipt is unconditional `[ASSUMPTION: their users care]` |\n\n**Fairness alone is not the differentiator** — capital-free options exist and millions have tried them. Nor is hardware-friendliness: the only quantitative audit of such claims ranks correctly-parameterised proof-of-stake at ≈−3e-7 on its egalitarianism metric, better than every hardware scheme measured (Bitcoin −0.0345, Ethereum −0.0069, Monero −0.0022, Litecoin −0.00027; Karakostas et al., arXiv:1907.02434, 2019-07-04 — preprint). The defensible claim is therefore **purchase-invariance: neither a hardware purchase nor a capital purchase increases your production share.** Whether the token holds value, this brief does not answer (open question 4).\n\n**The graveyard, because it is the first objection a serious reader raises.** Rotating-producer systems have been captured: DPoS's top 5% of voters hold \u003e95% of stake (arXiv:2201.06187), and $7.47M of converted voting power seized Steem's committee \"within one hour\" (ACM CCS 2023). Trust-graph federations centralise too — Stellar ran **31 active validators, 83.9% affiliated** (arXiv:1904.13302) — paying nothing to validate. The answer here is weight conserved per lineage rather than bought with votes, and payment for producing. **Neither has run in production**, and the endorsement layer is where the DPoS and Steem failures happened. Weak points the forge left open: root **ossification** (expiry and revocation mitigate it but do not remove it), **cross-lineage aggregation** (\"not fully closed\"), and **delegation-as-a-service** (\"unstoppable\" — a root running nodes for others inside its own budget).", "**Low-capital infrastructure-reward operators.** People already running an extension, idle box or cheap station for bandwidth, storage, compute or testnet participation. Countable, not imagined: Grass ≈425k Discord members, io.net ≈382k, Helium ≈127k, Bittensor ≈50k, GEODNET ≈33k, Akash ≈25k, Mysterium ≈16k (Discord invite API, 2026-11-28). *Low-capital rather than capital-free:* io.net requires staking, GEODNET needs a $400–795 station, and Akash needs GPUs — the segment is defined by operating hardware they already own for reward, not by paying nothing.\n\nThey know what they tolerate: a few dollars a month, $20 payout thresholds, expiring claim windows, gas costing more than the allocation, dilution by wallet farms, and tokens down 98–99.95%. The founder's phrasing — \"fair distribution of reward, without having to worry about not having enough resources to enter the game\" — now reads as the **value this segment buys**, not the segment.\n\n**Unknown:** no retention or churn series exists in the category, so we can count arrivals and not survivors; \"73% sold within a day\" suggests arrivals leave fast, which is why arrival counts overstate loyalty. Secondary audience, not yet validated: hobbyist auditors wanting a chain they can read end to end, and recipients whom banks or custodial rails refuse.", "Each criterion is measurable from chain data over a stated window, against the baselines in *Problem*.\n\n- **Production is not concentrated:** no lineage above **5%** of blocks, top three under **20%**, rolling 30 days. Baseline: Bitcoin top three at 63.0%.\n- **Extra machines buy nothing:** a ten-node lineage produces within **5%** of a control cohort matched on membership age and uptime, same window. Measure the result as Sybil uplift against the wallet-farm case (87% of one drop).\n- **Dormancy cannot be banked:** identities idle for the full maximum accrual window that activate within one 24-hour period hold less than **10%** of that week's blocks in total — the coordinated-activation attack capped weight exists to price out.\n- **Ordinary connectivity is not penalised:** members classified residential by reachability behaviour (no successful inbound dial) hold block share within **±20% relative** of their membership share, rolling 90 days.\n- **Exclusion attacks fail:** with producers hidden until reveal, a 72-hour denial-of-service attack on member endpoints reduces a lineage's 90-day block share only by what its downtime explains, and costs it no standing.\n- **The segment shows up:** **100 distinct lineages** — not nodes, checked so one operator cannot satisfy it — produce at least one testnet block without buying hardware.\n- **Stop-number:** top-three lineage concentration above **50%** over 90 days, or Sybil uplift above **2×**, means the mechanism failed and this stops being a currency attempt.", "v1 is a public testnet: one JavaScript reference client, the rotating-producer mechanism with capped recency weight and hidden producer, conserved lineage share, unconditional receipt, a published genesis member set, and continuous measurement of the criteria above. Everything that makes it a *currency* — issuance policy, fee market, exchanges, polished wallets, liquidity — waits.\n\nDeliberately unresolved and pushed to architecture:\n\n- Which verifiable-randomness construction replaces seed grinding.\n- Whether the node runtime is headless Node with Electron as wallet shell only.\n- Integer minor units versus a configured decimal library.\n- Bootstrap without a hardcoded peer list.\n- How readable the code is for an ordinary developer — a goal the chosen mechanism currently undermines.", "## Open questions and assumptions\n\nGates the build: 1 and 3. Blocks calling this a currency: 4. Blocks the design: 8.\n\n1. **A named person.** Segment accepted; still wanted: one individual in it, where you found them, what staying costs them.\n2. **Why now** — accepted as premise: the recurring free-rewards→farms→collapse loop, currently mid-cycle (dates listed under *Why now* in §Executive summary). Trade press only; first-hand departure evidence would upgrade it.\n3. **Why would anyone switch?** No evidence yet that anyone will pay gas to be somewhere with fairer block production. `[ASSUMPTION: fairness of allocation is a purchase reason, not a designer's preference.]`\n4. **What does producing a block earn?** Still unanswered, but now informed: four retrieved digests are synthesized in `../research-block-emission-design/research-block-emission-design.md`. What the evidence supports: a positive subsidy is unavoidable (Bitcoin's fee share of miner revenue is 0.63% and falling — no chain has shown fees absorbing a decaying subsidy); **allocation shape matters more than rate** (Cosmos cut inflation 20%→10% and bonding fell instead — Gini ≈0.79, read on-chain 2026-11-30 and not re-verified by the capture probe on 2026-12-03, so treat it as a source-cited figure awaiting re-confirmation); burning goes inert exactly when blockspace gets cheap (Ethereum burned ~13–17 ETH/day against a ~1,700 ETH/day issuance baseline, 2026-11-29); and no chain has ever shown an emission schedule buying decentralization. The decision object is therefore not a curve but the **issuance per lineage** — one number that sets both honest-operator viability and Sybil payoff, which every deployed system shows in tension (NEAR's own census: 269 of 424 validators do not cover operating costs from commission alone). Candidate shape: a two-part tariff with a capped universal share, decaying toward a floor rather than zero, held in integer minor units. No emission policy, fee market or demand source has been chosen here, so this brief still cannot explain why its token avoids the 98–99.95% collapse documented in *Problem*.\n5. **Is the refusal of proof-of-personhood permanent?** It is the only known way to make *individuals*, rather than institutions, the roots of independence. *(forge open item)*\n6. **Ask** (money or time, from whom) — `[DEFAULT: skipped by the analyst]`; no funder is named anywhere, so an ask would be invented. Reversible.\n7. **Vision** (two–three years) — `[DEFAULT: skipped by the analyst]`; unsupported until a testnet measures the criteria above. Reversible.\n8. **Carried into architecture:** both recorded failures were capture by endorsement and voting power — see *The graveyard* in §What makes it different, the exact layer on which this design anchors independence. Architecture must show conserved lineage share resists that capture, or the anchor changes. **Probed 2026-12-03**: `../research-lineage-capture-resistance/synthesis.md` — capture resistance is NOT a proven property today. Conserved budget is sound but governs only the subtree, not the root count (the capture surface); the only capital gate (the endorsement bond) is unpriced; graduation mints a full fresh root (amplification N) and must be removed or conserved; revocation must be share-neutral; cluster definition is undefined; concentration must be measured over roots as well as blocks. Five decisions listed in the synthesis gate Sofia's requirements.\n9. **Bundled acceptance.** Thresholds, stop-number and v1 scope were accepted in one word rather than line by line; they stand, but the 5% lineage cap, ±20% residential band, 100-lineage target, and 50%/90-day stop-number are the four items most likely to be reopened.\n10. **Membership deposit — yes or no.** With presence withdrawn, credit is the only surviving anchor, and a review (`../research-hardware-neutral-anchors/research-hardware-neutral-anchors.md`) proposes pricing a **uniform, refundable, slashable deposit per identity** that buys standing rather than share — capital gates entry, never earnings. It closes part of the ossification risk but contradicts the locked \"joining costs no money,\" so it cannot be adopted quietly. *(blocks Solution wording; blocks requirements)*\n11. **Does reputation ever touch income, or only penalties?** Five mechanism additions proposed 2026-12-03 turn on this fork; review in `../research-fair-share-additions/research-fair-share-additions.md`. Penalties only preserves \"every node equal\"; income-scaled reputation makes tenure earn, which is the inequality *Problem* objects to — and it monetizes the endorsement layer named in item 8. Must be settled before requirements are written, since both branches cannot be specified in one document. Related: four of the five proposals said *mining*, which contradicts the locked draw; renaming to production/producer/turn is proposed corpus-wide."]}</script>
+<script>
+var MARKED_SRC = "https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js";
+var MERMAID_SRC = "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js";
+var PRESENTER_HTML = "\u003c!doctype html\u003e\u003chtml\u003e\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eSpeaker notes\u003c/title\u003e\u003cstyle\u003e\n:root { color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #59636e; }\n@media (prefers-color-scheme: dark) { :root { --bg: #15181d; --fg: #e3e6ea; --muted: #9aa3ad; } }\nbody { margin: 0; padding: 1.2em 1.6em; background: var(--bg); color: var(--fg);\n  font: 20px/1.55 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif; }\nheader { display: flex; justify-content: space-between; color: var(--muted); font-size: 15px; }\nh1 { font-size: 1.3em; margin: 0.4em 0 0.8em; }\n#next { color: var(--muted); font-size: 15px; border-top: 1px solid var(--muted); padding-top: 0.6em; margin-top: 1.5em; }\n.empty { color: var(--muted); }\npre { white-space: pre-wrap; font: inherit; }\n\u003c/style\u003e\u003c/head\u003e\u003cbody\u003e\u003cheader\u003e\u003cspan id=\"section\"\u003e\u003c/span\u003e\u003cspan id=\"pos\"\u003e\u003c/span\u003e\u003c/header\u003e\n\u003ch1 id=\"title\"\u003e\u003c/h1\u003e\u003cdiv id=\"notes\"\u003e\u003c/div\u003e\u003cdiv id=\"next\"\u003e\u003c/div\u003e\u003c/body\u003e\u003c/html\u003e";
+
+(function () {
+  var data = JSON.parse(document.getElementById('view-data').textContent);
+  var hasMarked = false;
+
+  function md(text) { return hasMarked ? window.marked.parse(text) : null; }
+  function inline(text) { return hasMarked ? window.marked.parseInline(text) : null; }
+
+  function load(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function drawDiagrams() {
+    var blocks = document.querySelectorAll('pre > code.language-mermaid');
+    if (!blocks.length) return;
+    var nodes = [];
+    blocks.forEach(function (code) {
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      code.parentNode.replaceWith(div);
+      nodes.push(div);
+    });
+    load(MERMAID_SRC).then(function () {
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      window.mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict' });
+      return window.mermaid.run({ nodes: nodes, suppressErrors: true });
+    }).catch(function () {
+      nodes.forEach(function (div) {
+        if (div.querySelector('svg')) return;
+        var pre = document.createElement('pre');
+        pre.className = 'fallback';
+        pre.textContent = div.textContent;
+        div.replaceWith(pre);
+      });
+    });
+  }
+
+  function renderDocument() {
+    var html = md(data.markdown);
+    if (html === null) return;
+    var doc = document.getElementById('doc');
+    doc.innerHTML = html;
+    // marked adds no heading ids, and table-of-contents links need GitHub's anchors.
+    var seen = {};
+    doc.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function (h) {
+      var base = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
+      h.id = seen[base] ? base + '-' + seen[base] : base;
+      seen[base] = (seen[base] || 0) + 1;
+    });
+  }
+
+  function renderSlides() {
+    document.querySelectorAll('.slide').forEach(function (el, i) {
+      var s = data.slides[i];
+      var t = inline(s.title);
+      if (t !== null) el.querySelector('.slide-title').innerHTML = t;
+      var b = md(s.body);
+      if (b !== null) el.querySelector('.slide-body').innerHTML = b;
+    });
+  }
+
+  function notesHtml(i) {
+    var s = data.slides[i];
+    if (!s.notes) return '<p class="empty">No notes for this slide.</p>';
+    var h = md(s.notes);
+    if (h !== null) return h;
+    var pre = document.createElement('pre');
+    pre.className = 'fallback';
+    pre.textContent = s.notes;
+    return pre.outerHTML;
+  }
+
+  function startDeck() {
+    var slides = document.querySelectorAll('.slide');
+    var total = slides.length;
+    var current = 0;
+    var panel = document.getElementById('notes-panel');
+    var counter = document.getElementById('counter');
+    var presenter = null;
+    document.body.classList.add('slides');
+
+    function fromHash() {
+      var m = /^#(\d+)$/.exec(location.hash);
+      if (!m) return null;
+      var n = parseInt(m[1], 10);
+      return n >= 1 && n <= total ? n - 1 : null;
+    }
+
+    function updatePresenter() {
+      if (!presenter || presenter.closed) return;
+      var d = presenter.document;
+      var s = data.slides[current];
+      d.getElementById('pos').textContent = (current + 1) + ' / ' + total;
+      d.getElementById('section').textContent = s.section && s.section !== s.title ? s.section : '';
+      d.getElementById('title').innerHTML = slides[current].querySelector('.slide-title').innerHTML;
+      d.getElementById('notes').innerHTML = notesHtml(current);
+      d.getElementById('next').textContent = current + 1 < total ? 'Next: ' + data.slides[current + 1].title : 'Last slide';
+    }
+
+    function show(i) {
+      if (!total) return;
+      current = Math.max(0, Math.min(total - 1, i));
+      slides.forEach(function (el, j) { el.classList.toggle('active', j === current); });
+      counter.textContent = (current + 1) + ' / ' + total;
+      if (!panel.hidden) panel.innerHTML = notesHtml(current);
+      // Some browsers refuse replaceState on file:// pages.
+      try { if (location.hash !== '#' + (current + 1)) history.replaceState(null, '', '#' + (current + 1)); } catch (e) {}
+      updatePresenter();
+    }
+
+    function toggleNotes() {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) panel.innerHTML = notesHtml(current);
+    }
+
+    function openPresenter() {
+      if (presenter && !presenter.closed) { presenter.focus(); return; }
+      presenter = window.open('', 'deck-presenter', 'width=760,height=600');
+      if (!presenter) { toggleNotes(); return; }
+      var d = presenter.document;
+      d.open();
+      d.write(PRESENTER_HTML);
+      d.close();
+      d.addEventListener('keydown', onKey);
+      updatePresenter();
+    }
+
+    function onKey(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) show(current + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) show(current - 1);
+      else if (k === 'Home') show(0);
+      else if (k === 'End') show(total - 1);
+      else if (k === 'n' || k === 'N') toggleNotes();
+      else if (k === 'p' || k === 'P') openPresenter();
+      else if (k === 'f' || k === 'F') {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      } else return;
+      e.preventDefault();
+    }
+
+    document.addEventListener('keydown', onKey);
+    document.getElementById('deck').addEventListener('click', function (e) {
+      if (e.target.closest('a') || String(window.getSelection())) return;
+      show(e.clientX < window.innerWidth / 3 ? current - 1 : current + 1);
+    });
+    window.addEventListener('hashchange', function () {
+      var n = fromHash();
+      if (n !== null && n !== current) show(n);
+    });
+    window.addEventListener('beforeunload', function () { if (presenter && !presenter.closed) presenter.close(); });
+    var start = fromHash();
+    show(start === null ? 0 : start);
+  }
+
+  function renderSlots() {
+    document.querySelectorAll('[data-md]').forEach(function (el) {
+      var h = md(data.slots[+el.getAttribute('data-md')]);
+      if (h !== null) el.innerHTML = h;
+    });
+  }
+
+  function renderAll() {
+    if (data.layout === 'slides') renderSlides();
+    else if (data.layout === 'view') renderSlots();
+    else renderDocument();
+    if (hasMarked) drawDiagrams();
+  }
+
+  if (data.layout === 'slides') startDeck();
+  // A document can carry text from outside sources, so raw HTML shows as text and script URLs are dropped.
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function unsafeUrl(href) {
+    var h = String(href || '').replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+    return /^(javascript|vbscript):/.test(h) || (/^data:/.test(h) && !/^data:image\/(png|gif|jpe?g|webp);/.test(h));
+  }
+  function harden() {
+    window.marked.use({ renderer: {
+      html: function (h) { return escapeHtml(h); },
+      link: function (href, title, text) { return unsafeUrl(href) ? text : false; },
+      image: function (href, title, text) { return unsafeUrl(href) ? escapeHtml(text) : false; }
+    } });
+  }
+
+  load(MARKED_SRC).then(function () { hasMarked = !!window.marked; if (hasMarked) harden(); }, function () {}).then(renderAll);
+})();
+
+</script>
+</body>
+</html>
