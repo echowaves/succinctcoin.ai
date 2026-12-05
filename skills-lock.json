@@ -57,13 +57,6 @@
       "skillPath": "skills/method/bmad-agent-ux-designer/SKILL.md",
       "computedHash": "649d722baf5e55a32fa973534bd7c433e106a1977f14982f06952fb9bd247c6e"
     },
-    "bmad-architecture": {
-      "source": "bmad-code-org/BMAD-METHOD",
-      "commit": "e435a22574fe55722841086e5566420178b98df3",
-      "sourceType": "github",
-      "skillPath": "skills/method/bmad-architecture/SKILL.md",
-      "computedHash": "2aa275f6fb9709fda578f84d50b516a44507a5a4bb8d03cb079c6215ca1014c0"
-    },
     "bmad-brainstorming": {
       "source": "bmad-code-org/BMAD-METHOD",
       "commit": "c978bf8542c3f13f734dc70356266d40514c3a94",
@@ -168,13 +161,6 @@
       "sourceType": "github",
       "skillPath": "skills/core-tools/bmad-shard-pro/SKILL.md",
       "computedHash": "ec9c724b4a588b4fdeda14e05fe6a566fd0078732d04fed306f862a5abed003f"
-    },
-    "bmad-ux": {
-      "source": "bmad-code-org/BMAD-METHOD",
-      "commit": "e435a22574fe55722841086e5566420178b98df3",
-      "sourceType": "github",
-      "skillPath": "skills/method/bmad-ux/SKILL.md",
-      "computedHash": "affd11a2352b280f37b74fe4285660c13cb8a660255009914f3da4fb25de2b36"
     },
     "bmad-walkthrough": {
       "source": "bmad-code-org/BMAD-METHOD",
