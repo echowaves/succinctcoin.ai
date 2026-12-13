@@ -1,0 +1,5 @@
+---
+description: Generate tests in red or expand mode and run-and-heal new tests. Use when the user says "lets expand test coverage", "I want to automate tests", "lets write acceptance tests", or "I want to do ATDD"
+---
+
+Load and follow the `bmad-tea-automate` skill.

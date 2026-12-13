@@ -1,5 +1,5 @@
 ---
-description: Create, refresh, or audit a lean AGENTS.md
+description: Set up, adopt, refresh, or audit a repository's agent instructions (the AGENTS.md block) so AI agents work well in that repo. Also records observed agent mistakes as pitfalls. Use when invoked by name
 ---
 
 Load and follow the `bmad-project-context` skill.

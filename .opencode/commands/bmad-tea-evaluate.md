@@ -1,0 +1,5 @@
+---
+description: Run scored behavioral evaluations and repair gaps. Use when the user says "evaluate this agent" or "I want proof this behaves correctly"
+---
+
+Load and follow the `bmad-tea-evaluate` skill.

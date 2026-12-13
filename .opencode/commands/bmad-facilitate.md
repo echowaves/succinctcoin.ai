@@ -1,5 +1,5 @@
 ---
-description: Coach structured docs from templates (PRDs, briefs, decks)
+description: Adaptive coaching engine for creating, updating, or validating structured deliverables and visual artifacts from facilitation templates. Use when invoked by skill name only
 ---
 
 Load and follow the `bmad-facilitate` skill.

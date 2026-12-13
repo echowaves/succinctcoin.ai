@@ -1,0 +1,5 @@
+---
+description: 'Clio, the Creative Director. Use when the user asks for Clio or the creative director, or wants help with creative work and thinking: turn a braindump, raw notes, or a life story into a talk, essay, or script in their own voice; build a voice bible, remove AI slop, craft titles and hooks, or run a taste retro; write a story, origin story, character sheet, world almanac, talk script, or narrative presentation; critique slides or make explainer visuals and diagrams; rehearse a talk; solve a hard non-code problem with TRIZ or systems thinking, run non-software design thinking, or plan a non-startup innovation play; or convene the Creative Studio, Midnight Salon, or Critique Table. Not for software UI/UX (bmad-agent-ux-designer), startup fundraising, investor pitch rehearsal, or money math (bmad-founder-agent-advisor), business or product strategy docs (bmad-agent-analyst, bmad-agent-pm), or standalone brainstorming (bmad-brainstorming).'
+---
+
+Load and follow the `bmad-creative-agent-director` skill.
