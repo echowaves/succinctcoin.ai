@@ -1,0 +1,19 @@
+# Cross-skill rules for this project. Applied on top of shipped customize.toml defaults.
+
+# Supply-chain hardening: dependencies must always resolve to exact full versions.
+[[rules]]
+id = "pin-exact-dependency-versions"
+match = [
+  "bmad-build",
+  "bmad-build-auto",
+  "bmad-code-review",
+  "bmad-review",
+  "bmad-qa-generate-e2e-tests",
+  "bmad-tea-framework",
+  "bmad-tea-automate",
+]
+
+[rules.workflow]
+persistent_facts = [
+  "Dependency versions must always be exact full versions (major.minor.patch), e.g. \"big.js\": \"6.2.1\". Never use ranges, prefixes (^, ~, >, >=), \"*\", \"latest\", or floating git tags in package manifests, install commands, or lockfile advice — this is a supply-chain attack prevention policy. Upgrades are deliberate: pin the new full version explicitly after reviewing its changelog.",
+]
